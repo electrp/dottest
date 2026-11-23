@@ -10,6 +10,8 @@
 			sunshine
       noctalia-greeter
       sops
+      inputs.vscode-server.nixosModules.default
+      podman
     ];
 
     boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usbhid" "sd_mod" ];
@@ -100,6 +102,10 @@
       nssmdns4 = true;
       openFirewall = true;
     };
+    
+    environment.systemPackages = [
+      pkgs.waypipe
+    ];
 
     boot.supportedFilesystems = [ "ntfs" ];
 
@@ -111,6 +117,7 @@
       ];
     };
     services.ipp-usb.enable = true;
+    services.vscode-server.enable = true; 
 
     # temp git server
     users.users.git = {

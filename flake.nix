@@ -44,6 +44,7 @@
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    vscode-server.url = "github:nix-community/nixos-vscode-server"; 
   };
 
   outputs = inputs@{ flake-parts, ... }:
