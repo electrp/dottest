@@ -17,14 +17,18 @@
     boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usbhid" "sd_mod" ];
     boot.initrd.kernelModules = [ ];
     boot.kernelModules = [ 
+      "it87"
       "kvm-amd"
     ];
-    boot.extraModulePackages = [ ];
+    boot.extraModulePackages = [ config.boot.kernelPackages.it87 ];
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
     boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
 
-    boot.kernelParams = [  ];
+    
+    boot.kernelParams = [ 
+      "acpi_enforce_resources=lax"
+     ];
 
     fileSystems."/" =
       { device = "/dev/disk/by-uuid/4fb01360-40e1-4b28-be6c-de2d323b0fea";
@@ -96,6 +100,12 @@
     };
     hardware.enableRedistributableFirmware = true;
     hardware.nvidia.modesetting.enable = true;
+    /* hardware.fancontrol = {
+      enable = true;
+      CONFIG = {
+
+      }
+    }; */
 
     services.avahi = {
       enable = true;
@@ -105,7 +115,11 @@
     
     environment.systemPackages = [
       pkgs.waypipe
+      pkgs.obsidian
+      pkgs.lm_sensors
     ];
+    
+    programs.ladybird.enable = true;
 
     boot.supportedFilesystems = [ "ntfs" ];
 

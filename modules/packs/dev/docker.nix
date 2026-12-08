@@ -4,10 +4,6 @@
 }:
 {
   flake.modules.nixos.podman = {
-    home-manager.sharedModules = [
-      inputs.self.modules.homeManager.podman
-    ];
-
     virtualisation.podman = {
       enable = true;
       dockerCompat = true; # Creates a symlink from docker to podman

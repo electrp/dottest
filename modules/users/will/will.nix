@@ -50,6 +50,20 @@ in {
         extraGroups = [ "wheel" "networkmanager" ]; # Add "wheel" here
       };
 
+      programs.appimage.enable = true;
+      programs.appimage.binfmt = true;
+      programs.appimage.package = pkgs.appimage-run.override {
+        extraPkgs = pkgs: with pkgs; [
+          icu
+          libxcrypt-legacy
+          zlib
+          stdenv.cc.cc.lib # Provides libstdc++.so.6
+          sdl3
+          webkitgtk_6_0
+          gtk4
+        ];
+      };
+
       programs.zsh.enable = true;
       services.openssh.enable = true;
 
