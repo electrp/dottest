@@ -90,6 +90,7 @@ in {
               builtins.filter (p: (p.pname or "") != "openldap") originalPkgs ++ [ customLdap ];
           });
         }) */
+        pkgs.obsidian
       ];
 
       services.udev.extraRules = ''
