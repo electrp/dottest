@@ -45,6 +45,8 @@
       openFirewall = true;
     };
 
+    security.polkit.enable = true;
+
     services.printing = {
       enable = true;
       drivers = with pkgs; [
