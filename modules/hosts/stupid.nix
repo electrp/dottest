@@ -98,6 +98,9 @@
         package = config.boot.kernelPackages.nvidiaPackages.stable;
       };
     };
+
+    security.polkit.enable = true;
+
     hardware.enableRedistributableFirmware = true;
     hardware.nvidia.modesetting.enable = true;
     /* hardware.fancontrol = {

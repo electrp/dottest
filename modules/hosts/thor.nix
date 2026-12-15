@@ -8,6 +8,9 @@
       tailscale
     ];
 
+
+    nixpkgs.buildPlatform.system = "x86_64-linux";
+
     boot = {
       /* loader.grub.enable = true;
       loader.grub.efiSupport = true;
