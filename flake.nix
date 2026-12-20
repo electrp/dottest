@@ -12,6 +12,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     tidaLuna.url = "github:Inrixia/TidaLuna";
+    sone.url = "github:lullabyX/sone";
     musnix  = { url = "github:musnix/musnix"; };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
     # nix-devshell.url = "github:wiomoc/vscode-nix-devshell";

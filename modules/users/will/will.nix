@@ -82,6 +82,7 @@ in {
 
         # TODO: Get platform using varaible so this is portable
         inputs.tidaLuna.packages.x86_64-linux.default
+        inputs.sone.packages.x86_64-linux.default
         pkgs.surge-xt 
         pkgs.vital
         pkgs.zynaddsubfx

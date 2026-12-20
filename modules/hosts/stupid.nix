@@ -146,6 +146,7 @@
       openssh.authorizedKeys.keys = [
         # FIXME: Add pubkeys of authorized users
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF38sHxXn/r7KzWL1BVCqcKqmZA/V76N/y5p52UQghw7 example"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJHSmLwaAI7akLZtZIBfvQ3fuDO59zJkdqcRnl8ljZiu agent"
       ];
     };
 
